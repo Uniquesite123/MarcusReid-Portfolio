@@ -1,0 +1,310 @@
+/* ---------- Reset & base setup ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: #191a1a;
+}
+
+body {
+  background-color: #191a1a;
+  font-family: Georgia, serif;
+  color: #000;
+  min-height: 100vh;
+}
+
+/* ---------- Load-in animations ---------- */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.navbar {
+  animation: slideDown 0.6s ease-out both;
+}
+
+.hero-card {
+  animation: slideInLeft 0.6s ease-out 0.15s both;
+}
+
+.about-card {
+  animation: slideInLeft 0.6s ease-out 0.35s both;
+}
+
+.services-card {
+  animation: slideInRight 0.6s ease-out 0.15s both;
+}
+
+.social-bar {
+  animation: slideInRight 0.6s ease-out 0.35s both;
+}
+
+.portrait {
+  animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+.contact-card {
+  animation: fadeIn 0.8s ease-out 0.5s both;
+}
+
+/* ---------- The grid that arranges every card ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  grid-template-areas:
+    "nav      nav       nav"
+    "hero     portrait  services"
+    "about    contact   services"
+    "about    contact   social";
+  gap: 20px;
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  grid-area: nav;
+  background-color: #d4c8b4;
+  border-radius: 20px;
+  padding: 30px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Inria Serif', serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  font-family: 'Inria Sans', sans-serif;
+  font-size: 20px;
+}
+
+.nav-links a {
+  color: #000;
+  text-decoration: none;
+}
+
+/* ---------- Hero headline card ---------- */
+.hero-card {
+  grid-area: hero;
+  background-color: #d4c8b4;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 40px;
+}
+
+.hero-card h1 {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.flower-icon {
+  width: 90px;
+  height: auto;
+}
+
+.hero-card .flower-icon {
+  align-self: flex-end;
+}
+
+/* ---------- Portrait photo ---------- */
+.portrait {
+  grid-area: portrait;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.85) contrast(1.05) saturate(0.9);
+}
+
+/* ---------- Services card ---------- */
+.services-card {
+  grid-area: services;
+  background-color: #d4c8b4;
+  border-radius: 20px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.services-card h2 {
+  font-family: 'Inria Serif', serif;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+.services-image-wrap {
+  width: 100%;
+  aspect-ratio: 736 / 822;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.services-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.services-list hr {
+  border: none;
+  border-top: 2px solid #000;
+}
+
+.services-list h3 {
+  font-family: 'Inria Serif', serif;
+  font-weight: normal;
+  font-size: 26px;
+}
+
+/* ---------- About card ---------- */
+.about-card {
+  grid-area: about;
+  background-color: #d4c8b4;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-card p {
+  font-family: 'Italiana', serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ---------- Contact / "work with me" card ---------- */
+.contact-card {
+  grid-area: contact;
+  background-color: #4c4b44;
+  border-radius: 20px;
+  padding: 30px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.contact-card .arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 40px;
+  transform: rotate(0deg);
+}
+
+.eyebrow {
+  font-family: 'Instrument Serif', serif;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.contact-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px;
+  font-weight: normal;
+}
+
+.contact-card em {
+  font-style: italic;
+}
+
+/* ---------- Bottom social bar ---------- */
+.social-bar {
+  grid-area: social;
+  background-color: #d4c8b4;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.social-bar p {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 22px;
+}
+
+/* ---------- Responsive: stack everything on small screens ---------- */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "nav"
+      "hero"
+      "portrait"
+      "services"
+      "about"
+      "contact"
+      "social";
+  }
+}
